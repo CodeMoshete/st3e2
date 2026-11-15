@@ -60,9 +60,16 @@ bottom as they're made.
 1. Fix the high-severity bugs in known-issues.md, especially pathfinding null-refs and PlayerData load.
 2. A small EditMode/PlayMode test assembly. Pathfinding and directive selection are pure enough to
    unit test.
-3. ~~Switch asset serialization to Force Text~~. Done 2026-11-15, except two prefabs blocked by
-   missing scripts (see known-issues).
+3. ~~Switch asset serialization to Force Text~~. Done 2026-11-15, including the two prefabs once
+   their missing scripts were removed.
 4. Stable character IDs (an enum or SO asset) instead of `"...(Clone)"` name lookups.
+5. **TODO: Meta/Oculus VR SDK upgrade and refactor pass.** Bring the project's Oculus VR SDK usage
+   up to the latest Meta XR SDK: the `OVRPlayerController`/`OVRManager` rig, `OVRInput` in
+   `ControlsManager` and `ControlsSchemes/`, `OVRScreenFade` in the fade actions, headset detection
+   via `SystemInfo.deviceModel`, and the Oculus Go code paths. The old SampleFramework locomotion
+   components were already stripped from the scenes (2026-11-15) because their scripts no longer
+   existed. **Before starting, ask the developer for the instructions** from the Claude session that
+   did this upgrade for Episode 1 on another machine. They plan to have it write a fast-track guide.
 
 ## Shelved topics (to be taken up in their own sessions)
 These are deliberately undecided. Don't make assumptions that lock them in. Raise them when work
@@ -96,7 +103,8 @@ starts on the related system.
 | 2026-11-15 | Docs created from audit | No code changes made |
 | 2026-11-15 | **Directives start disabled on purpose** | NPCs spawn with directives off while story scripts own them. Each NPC's scripted sequence must end with a `SetNpcComponentsActiveAction` (or similar) that re-enables directives. Not a bug |
 | 2026-11-15 | **The scene copy of `MonitorNavigation` is intentional** | It exists for editing and gizmos. Edit it in the scene, *apply overrides to the prefab*, and the runtime-spawned Resources copy picks up the changes |
-| 2026-11-15 | **Switch asset serialization to Force Text**: done | Its own commit. `HUDCanvas.prefab` and `InteractiveDoor.prefab` are still binary (missing scripts) |
+| 2026-11-15 | **Switch asset serialization to Force Text**: done | Its own commit. The two prefabs blocked by missing scripts were converted after the dead components were removed |
+| 2026-11-15 | **Dead Oculus SampleFramework and other missing-script components removed** from 12 scenes + 2 prefabs | Full Meta XR SDK upgrade pass is TODO #5 (wait for the Ep1 session's instructions) |
 | 2026-11-15 | **Story structure: one main story line** with side conversations and dynamic NPC relationships | Not parallel quest arcs |
 | 2026-11-15 | **Keep all legacy Ep1 systems** (piloting, combat, flocking, splines, Oculus Go paths) | Don't delete them |
 | 2026-11-15 | **Opening flow (MainMenu → IntroScene) is the developer's to set up** | Leave it alone |

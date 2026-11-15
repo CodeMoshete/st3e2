@@ -23,9 +23,9 @@ read the doc for the system you are touching.
 
 1. **Assets are serialized as Force Text** (converted 2026-11-15). Scenes, prefabs and assets are YAML,
    so you can grep and diff them. Still, **make changes through the live Editor**
-   (`unity command script eval ...`) rather than hand-editing YAML while an Editor is open. Two
-   prefabs are still binary because of missing scripts (see [Docs/known-issues.md](Docs/known-issues.md)),
-   and `LightingData.asset` files are always binary. See [Docs/unity-workflow.md](Docs/unity-workflow.md).
+   (`unity command script eval ...`) rather than hand-editing YAML while an Editor is open.
+   `LightingData.asset` files are always binary. Unity refuses to save prefabs that contain missing
+   scripts, so remove those before saving. See [Docs/unity-workflow.md](Docs/unity-workflow.md).
 2. **Drive the live Editor with the `unity` CLI** (com.unity.pipeline is installed). Run `unity status`
    first. Pass `--caller plugin --skill <skill>` on `unity command` calls.
 3. **Don't change the user's open scene without restoring it.** If you open another scene to inspect

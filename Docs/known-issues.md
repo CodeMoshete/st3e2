@@ -58,12 +58,24 @@ every launch. In-session behaviour is fine.
 - `CharacterDirective.TimeOfDayBound` / `DirectiveContextArea.TimeOfDayBound` aren't read anywhere.
 - `ConversationCondition.ConditionGroup` and `AndWithPrevious` aren't read.
 - Pathfinding cost uses **squared** link distances.
-- Missing script references: 19 on the scene `OVRPlayerController` rig (LocomotionController etc.,
-  likely from the Meta SDK upgrade), 1 on `Resources/HUDCanvas.prefab` (GameObject `Text`), and 1 on
-  `Models/GalaxyCorridor/InteractiveDoor.prefab` (Ep1 legacy). They cause the "referenced script is
-  missing" warnings. **Unity refuses to save a prefab that has a missing script**, so those two prefabs
-  are still binary after the Force Text conversion. Remove or replace the missing components, then run
-  `AssetDatabase.ForceReserializeAssets` on them.
+- ~~Missing script references~~: **removed 2026-11-15** from all 12 affected scenes and both prefabs,
+  so every prefab now saves as text. The follow-up SDK upgrade is TODO #5 in roadmap.md. What they
+  were (identified by GUID against the history before the Unity 6 upgrade):
+  - **Scenes (19 distinct scripts, about 4 per deck/menu scene):** the old **Oculus SampleFramework
+    locomotion** scripts (`LocomotionController`, `LocomotionTeleport`, the `Teleport*Handler*` and
+    `TeleportTransition*` families, `CharacterCameraConstraint`, `CharacterCapsule`, and
+    `SimpleCapsuleWithStickMovement` on `OVRPlayerController`), plus one GUID (`3b3bb179…`, on
+    `LocomotionController`, no saved fields) not found in git history. `Assets/Oculus` was deleted in
+    commit `50060c5` (Unity 6 upgrade). None of the game code references them: teleport and movement
+    are the custom `ControlsSchemes/`. The capsule-movement component was saved with movement and
+    rotation disabled, so it was already inert.
+  - **`Resources/HUDCanvas.prefab`** (GameObject `Text`): `OVRGearVrControllerTest`, an old Oculus SDK
+    debug script (also deleted in `50060c5`). No saved fields.
+  - **`Models/GalaxyCorridor/InteractiveDoor.prefab`**: a Unity 4.1-era prefab, not referenced by any
+    scene or prefab. The script's GUID (`8066daa6…`) has never existed in this repo, so it was
+    probably imported from Episode 1 without its script. No saved fields.
+
+  They cause the "referenced script is missing" warnings. Note: **Unity refuses to save a prefab that contains a missing script.**
 - `MainMenuScene` loads `IntroScene`, which isn't in Build Settings.
 - Empty stubs: `CharacterConversation`, `DirectiveList`, `NavContextArea`.
 - Unused: `PersistentServices/TimerService.cs`, `WorldActionsManager`.

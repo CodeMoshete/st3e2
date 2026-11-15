@@ -9,9 +9,7 @@
 - Legacy input (`UnityEngine.Input`) + `OVRInput`. `RuntimeActionBindings.json` is Meta-generated.
 - **Asset serialization: Force Text** (switched from ForceBinary on 2026-11-15, commit "Switch asset
   serialization to Force Text"). Scenes, prefabs and ScriptableObjects are YAML and can be grepped and
-  diffed. Exceptions: `LightingData.asset` (always binary), the JSON XR settings, the obsolete
-  `NetworkManager.asset`, and two prefabs that can't save because of missing scripts (see
-  known-issues). Reserializing in Unity 6 also split each scene's lighting settings into
+  diffed. Exceptions: `LightingData.asset` (always binary), the JSON XR settings, and the obsolete `NetworkManager.asset`. Reserializing in Unity 6 also split each scene's lighting settings into
   `Assets/Scenes/<Scene>Settings.lighting`.
 - YAML is readable, but still prefer editing through the Editor. fileIDs and GUIDs are easy to get
   wrong by hand, and an open Editor won't see raw-file edits until it reimports.
