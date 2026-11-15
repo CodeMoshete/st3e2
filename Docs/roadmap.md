@@ -60,9 +60,8 @@ bottom as they're made.
 1. Fix the high-severity bugs in known-issues.md, especially pathfinding null-refs and PlayerData load.
 2. A small EditMode/PlayMode test assembly. Pathfinding and directive selection are pure enough to
    unit test.
-3. Switch asset serialization to **Force Text** (approved 2026-11-15, not yet done). It's a one-time
-   reserialize of every asset. Commit or stash the in-progress changes first, then do the switch as
-   its own commit.
+3. ~~Switch asset serialization to Force Text~~. Done 2026-11-15, except two prefabs blocked by
+   missing scripts (see known-issues).
 4. Stable character IDs (an enum or SO asset) instead of `"...(Clone)"` name lookups.
 
 ## Shelved topics (to be taken up in their own sessions)
@@ -97,7 +96,7 @@ starts on the related system.
 | 2026-11-15 | Docs created from audit | No code changes made |
 | 2026-11-15 | **Directives start disabled on purpose** | NPCs spawn with directives off while story scripts own them. Each NPC's scripted sequence must end with a `SetNpcComponentsActiveAction` (or similar) that re-enables directives. Not a bug |
 | 2026-11-15 | **The scene copy of `MonitorNavigation` is intentional** | It exists for editing and gizmos. Edit it in the scene, *apply overrides to the prefab*, and the runtime-spawned Resources copy picks up the changes |
-| 2026-11-15 | **Switch asset serialization to Force Text**: approved in principle | Not yet executed. Do it in one dedicated commit with a clean working tree |
+| 2026-11-15 | **Switch asset serialization to Force Text**: done | Its own commit. `HUDCanvas.prefab` and `InteractiveDoor.prefab` are still binary (missing scripts) |
 | 2026-11-15 | **Story structure: one main story line** with side conversations and dynamic NPC relationships | Not parallel quest arcs |
 | 2026-11-15 | **Keep all legacy Ep1 systems** (piloting, combat, flocking, splines, Oculus Go paths) | Don't delete them |
 | 2026-11-15 | **Opening flow (MainMenu → IntroScene) is the developer's to set up** | Leave it alone |

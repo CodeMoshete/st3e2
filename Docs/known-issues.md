@@ -59,8 +59,11 @@ every launch. In-session behaviour is fine.
 - `ConversationCondition.ConditionGroup` and `AndWithPrevious` aren't read.
 - Pathfinding cost uses **squared** link distances.
 - Missing script references: 19 on the scene `OVRPlayerController` rig (LocomotionController etc.,
-  likely from the Meta SDK upgrade) and 1 on `Resources/HUDCanvas.prefab`. These cause the "referenced
-  script is missing" console warnings.
+  likely from the Meta SDK upgrade), 1 on `Resources/HUDCanvas.prefab` (GameObject `Text`), and 1 on
+  `Models/GalaxyCorridor/InteractiveDoor.prefab` (Ep1 legacy). They cause the "referenced script is
+  missing" warnings. **Unity refuses to save a prefab that has a missing script**, so those two prefabs
+  are still binary after the Force Text conversion. Remove or replace the missing components, then run
+  `AssetDatabase.ForceReserializeAssets` on them.
 - `MainMenuScene` loads `IntroScene`, which isn't in Build Settings.
 - Empty stubs: `CharacterConversation`, `DirectiveList`, `NavContextArea`.
 - Unused: `PersistentServices/TimerService.cs`, `WorldActionsManager`.

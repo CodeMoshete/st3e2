@@ -7,8 +7,14 @@
   v2, Timeline, uGUI, Test Framework (no tests exist), **`com.unity.pipeline`** (lets the CLI drive the
   Editor).
 - Legacy input (`UnityEngine.Input`) + `OVRInput`. `RuntimeActionBindings.json` is Meta-generated.
-- **Asset serialization: ForceBinary.** Scenes, prefabs and ScriptableObjects can't be diffed or
-  grepped. Git shows them as binary.
+- **Asset serialization: Force Text** (switched from ForceBinary on 2026-11-15, commit "Switch asset
+  serialization to Force Text"). Scenes, prefabs and ScriptableObjects are YAML and can be grepped and
+  diffed. Exceptions: `LightingData.asset` (always binary), the JSON XR settings, the obsolete
+  `NetworkManager.asset`, and two prefabs that can't save because of missing scripts (see
+  known-issues). Reserializing in Unity 6 also split each scene's lighting settings into
+  `Assets/Scenes/<Scene>Settings.lighting`.
+- YAML is readable, but still prefer editing through the Editor. fileIDs and GUIDs are easy to get
+  wrong by hand, and an open Editor won't see raw-file edits until it reimports.
 
 ## The `unity` CLI (installed at `~/.unity/bin/unity`, v1.0.0)
 ```bash
@@ -38,7 +44,7 @@ unity recompile                                # report compile errors after C# 
   `EditorSceneManager.OpenScene(path)`, inspect, and **reopen the original scene**.
 - **Editing**: prefer `SerializedObject` + `ApplyModifiedProperties` or direct component edits,
   then `EditorSceneManager.MarkSceneDirty` + `SaveScene`, or `PrefabUtility.SavePrefabAsset`. Tell the
-  user before saving scenes or prefabs, since binary diffs can't be reviewed.
+  user before saving scenes or prefabs, and review the YAML diff afterwards.
 
 ## Desktop play-testing
 Enter Play mode in a deck scene (`unity command editor.playmode start`, or the Editor). Keys: WASD
