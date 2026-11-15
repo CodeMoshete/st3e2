@@ -6,6 +6,7 @@ public class RotateNpcOverTimeAction : NpcBaseAction
     public Transform LookTarget;
     public float TargetRotation;
     public float TurnRate;
+    public CustomAction OnTurnComplete;
 
     private float angleToTarget;
     private float rightModifier;
@@ -33,8 +34,17 @@ public class RotateNpcOverTimeAction : NpcBaseAction
             angleToTarget = TargetRotation - GetAdjustedAngle(TargetEntity.transform.eulerAngles.y);
         }
 
+        if (angleToTarget < ANGLE_THRESHOLD)
+        {
+            Service.UpdateManager.RemoveObserver(OnUpdate);
+            OnTurnComplete?.Initiate();
+            return;
+        }
+
         float amountToRotate = Mathf.Min(angleToTarget, TargetEntity.NavComponent.TurnRate * dt) * rightModifier;
         TargetEntity.transform.Rotate(new Vector3(0f, amountToRotate, 0f));
+
+
     }
 
     private float GetAdjustedAngle(float angle)
