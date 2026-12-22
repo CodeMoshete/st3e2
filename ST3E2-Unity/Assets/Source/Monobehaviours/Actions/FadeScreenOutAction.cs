@@ -12,6 +12,15 @@ public class FadeScreenOutAction : CustomAction
     public override void Initiate()
     {
         Debug.Log("FADE OUT: " + gameObject.name);
+        if (ScreenFade == null)
+        {
+            GameObject screenFadeObj = GameObject.Find("CenterEyeAnchor");
+            if (screenFadeObj != null)
+            {
+                ScreenFade = screenFadeObj.GetComponent<OVRScreenFade>();
+            }
+        }
+
         if (ScreenFade != null)
         {
             if (Duration > 0f)
@@ -28,8 +37,17 @@ public class FadeScreenOutAction : CustomAction
                 }
             }
         }
+<<<<<<< Updated upstream
     }
 
+=======
+        else
+        {
+            Debug.LogError("OVRScreenFade object not found in scene!");
+        }
+    }
+
+>>>>>>> Stashed changes
     public void Update()
     {
         if (isInitialized)

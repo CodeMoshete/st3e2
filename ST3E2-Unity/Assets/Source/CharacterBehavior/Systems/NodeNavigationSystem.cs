@@ -138,6 +138,7 @@ public class NodeNavigationSystem : ICharacterSystem
                     // Check if the node we arrived at is a transition to a different NavWorld.
                     isExitNodeTransition = 
                         !string.IsNullOrEmpty(nextNode.ExitNodeTag) && 
+                        navComp.NavigationQueue.Count > 0 && // We might have had an NPC stop on an exit node.
                         !string.IsNullOrEmpty(navComp.NavigationQueue.Peek().ExitNodeTag);
 
                     // Check if we've arrived at our final destination node.

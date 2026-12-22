@@ -20,10 +20,10 @@ public class SetPlayerStatAction : CustomAction
                 Service.PlayerData.SetStat(StatName, Value);
                 break;
             case SetStatOperation.Increment:
-                Service.PlayerData.UpdateStat(StatName, Value);
+                Service.PlayerData.IncrementStat(StatName, Value);
                 break;
             case SetStatOperation.Decrement:
-                Service.PlayerData.UpdateStat(StatName, -Value);
+                Service.PlayerData.IncrementStat(StatName, -Value);
                 break;
         }
 

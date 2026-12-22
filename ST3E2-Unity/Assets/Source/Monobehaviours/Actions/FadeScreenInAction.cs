@@ -12,6 +12,15 @@ public class FadeScreenInAction : CustomAction
 
     public override void Initiate()
     {
+        if (ScreenFade == null)
+        {
+            GameObject screenFadeObj = GameObject.Find("CenterEyeAnchor");
+            if (screenFadeObj != null)
+            {
+                ScreenFade = screenFadeObj.GetComponent<OVRScreenFade>();
+            }
+        }
+        
         if (ScreenFade != null)
         {
             totalDuration = Duration;

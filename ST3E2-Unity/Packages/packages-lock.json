@@ -12,6 +12,7 @@
       "source": "builtin",
       "dependencies": {}
     },
+<<<<<<< Updated upstream
     "com.unity.ext.nunit": {
       "version": "1.0.6",
       "depth": 1,
@@ -21,6 +22,19 @@
     },
     "com.unity.ide.rider": {
       "version": "1.1.4",
+=======
+    "com.unity.graphtoolkit": {
+      "version": "0.4.0-exp.2",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.ide.visualstudio": {
+      "version": "2.0.26",
+>>>>>>> Stashed changes
       "depth": 0,
       "source": "registry",
       "dependencies": {

@@ -79,6 +79,8 @@ public class Engine : MonoBehaviour
             ForceOculusGoCameraHeight();
         }
 
+        StoryManager initStoryManager = Service.StoryManager;
+
         //Log("Device name: " + SystemInfo.deviceName + 
         //    "\nDevice model: " + SystemInfo.deviceModel +
         //    "\nDevice Type: " + SystemInfo.deviceType +
