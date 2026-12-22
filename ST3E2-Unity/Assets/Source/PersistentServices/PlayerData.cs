@@ -1,6 +1,17 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+
+[Serializable]
+public class PlayerDataBlob
+{
+    public List<string> IntKeys;
+    public List<int> IntValues;
+    
+    public List<string> StringKeys;
+    public List<string> StringValues;
+}
 
 public class PlayerData
 {
@@ -8,7 +19,12 @@ public class PlayerData
     private const string PLAYER_DATA_FILE = "playerdata.txt";
     private readonly string PLAYER_DATA_PATH = Path.Combine(PLAYER_DATA_DIR, PLAYER_DATA_FILE);
 
-    private Dictionary<string, int> PlayerStats;
+    private const string PLAYER_DATA_FILE_JSON = "playerdata.json";
+    private readonly string PLAYER_DATA_PATH_JSON = Path.Combine(PLAYER_DATA_DIR, PLAYER_DATA_FILE_JSON);
+
+    private PlayerDataBlob playerData;
+    private Dictionary<string, int> playerStats;
+    private Dictionary<string, string> playerStrings;
 
     private static PlayerData instance;
     public static PlayerData Instance {
@@ -24,43 +40,64 @@ public class PlayerData
 
     public PlayerData()
     {
-        PlayerStats = new Dictionary<string, int>();
+        playerStats = new Dictionary<string, int>();
+        playerStrings = new Dictionary<string, string>();
         LoadStats();
     }
 
     public void SetStat(string statName, int value)
     {
-        if (!PlayerStats.ContainsKey(statName))
+        if (!playerStats.ContainsKey(statName))
         {
-            PlayerStats.Add(statName, 0);
+            playerStats.Add(statName, 0);
         }
 
-        PlayerStats[statName] = value;
-        SaveStats();
+        playerStats[statName] = value;
     }
 
-    public void UpdateStat(string statName, int increment)
+    public void IncrementStat(string statName, int increment)
     {
-        if (!PlayerStats.ContainsKey(statName))
+        if (!playerStats.ContainsKey(statName))
         {
-            PlayerStats.Add(statName, 0);
+            playerStats.Add(statName, 0);
         }
 
-        PlayerStats[statName] += increment;
-        SaveStats();
+        playerStats[statName] += increment;
     }
 
     public int GetStat(string statName)
     {
         int val = 0;
-        if (PlayerStats.ContainsKey(statName))
+        if (playerStats.ContainsKey(statName))
         {
-            val = PlayerStats[statName];
+            val = playerStats[statName];
         }
         return val;
     }
 
-    private void SaveStats()
+    public string GetString(string statName)
+    {
+        string returnString = string.Empty;
+        if (playerStrings.ContainsKey(statName))
+        {
+            returnString = playerStrings[statName];
+        }
+        return returnString;
+    }
+
+    public void SetString(string statName, string value)
+    {
+        if (!playerStrings.ContainsKey(statName))
+        {
+            playerStrings.Add(statName, value);
+        }
+        else
+        {
+            playerStrings[statName] = value;
+        }
+    }
+
+    public void SaveStats()
     {
         if (!Directory.Exists(PLAYER_DATA_DIR))
         {
@@ -73,29 +110,67 @@ public class PlayerData
             createStream.Close();
         }
 
-        StreamWriter stream = new StreamWriter(PLAYER_DATA_PATH, false);
-        foreach(KeyValuePair<string, int> pair in PlayerStats)
+        // StreamWriter stream = new StreamWriter(PLAYER_DATA_PATH, false);
+        // foreach(KeyValuePair<string, int> pair in playerStats)
+        // {
+        //     string line = pair.Key + ":" + pair.Value;
+        //     stream.WriteLine(line);
+        // }
+        // stream.Close();
+
+        playerData.IntKeys.Clear();
+        playerData.IntValues.Clear();
+        foreach (KeyValuePair<string, int> pair in playerStats)
         {
-            string line = pair.Key + ":" + pair.Value;
-            stream.WriteLine(line);
+            playerData.IntKeys.Add(pair.Key);
+            playerData.IntValues.Add(pair.Value);
         }
-        stream.Close();
+
+        playerData.StringKeys.Clear();
+        playerData.StringValues.Clear();
+        foreach (KeyValuePair<string, string> pair in playerStrings)
+        {
+            playerData.StringKeys.Add(pair.Key);
+            playerData.StringValues.Add(pair.Value);
+        }
+
+        string jsonText = JsonUtility.ToJson(playerData);
+        File.WriteAllText(PLAYER_DATA_PATH_JSON, jsonText);
     }
 
     private void LoadStats()
     {
-        if (Directory.Exists(PLAYER_DATA_DIR) && File.Exists(PLAYER_DATA_FILE))
+        // if (Directory.Exists(PLAYER_DATA_DIR) && File.Exists(PLAYER_DATA_FILE))
+        // {
+        //     PlayerStats.Clear();
+        //     StreamReader reader = new StreamReader(PLAYER_DATA_PATH);
+        //     string line = reader.ReadLine();
+        //     while (line != null)
+        //     {
+        //         string[] splitStr = line.Split(':');
+        //         PlayerStats.Add(splitStr[0], int.Parse(splitStr[1]));
+        //         line = reader.ReadLine();
+        //     }
+        //     reader.Close();
+        // }
+
+        if (Directory.Exists(PLAYER_DATA_DIR) && File.Exists(PLAYER_DATA_FILE_JSON))
         {
-            PlayerStats.Clear();
-            StreamReader reader = new StreamReader(PLAYER_DATA_PATH);
-            string line = reader.ReadLine();
-            while (line != null)
+            playerStats.Clear();
+            string fileContent = File.ReadAllText(PLAYER_DATA_FILE_JSON);
+            playerData = JsonUtility.FromJson<PlayerDataBlob>(fileContent);
+            
+            playerStats = new Dictionary<string, int>();
+            for (int i = 0, count = playerData.IntKeys.Count; i < count; ++i)
             {
-                string[] splitStr = line.Split(':');
-                PlayerStats.Add(splitStr[0], int.Parse(splitStr[1]));
-                line = reader.ReadLine();
+                playerStats.Add(playerData.IntKeys[i], playerData.IntValues[i]);
             }
-            reader.Close();
+
+            playerStrings = new Dictionary<string, string>();
+            for (int i = 0, count = playerData.IntKeys.Count; i < count; ++i)
+            {
+                playerStrings.Add(playerData.StringKeys[i], playerData.StringValues[i]);
+            }
         }
     }
 }

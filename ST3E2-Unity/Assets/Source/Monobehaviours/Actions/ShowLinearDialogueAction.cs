@@ -24,17 +24,11 @@ public class ShowLinearDialogueAction : CustomAction
     public override void Initiate()
     {
         dialogueIndex = 0;
-        if (dialogueIndex < Dialogues.Count - 1)
+        // Fixed 2026-11-16: the first line's ShowDelay used to be ignored when there was only one line.
+        LinearDialogueData firstDialogue = Dialogues[0];
+        if (firstDialogue.ShowDelay > 0f)
         {
-            LinearDialogueData nextDialogue = Dialogues[0];
-            if (nextDialogue.ShowDelay > 0f)
-            {
-                Service.TimerManager.CreateTimer(nextDialogue.ShowDelay, ShowNextDialogue, null);
-            }
-            else
-            {
-                ShowNextDialogue(null);
-            }
+            Service.TimerManager.CreateTimer(firstDialogue.ShowDelay, ShowNextDialogue, null);
         }
         else
         {

@@ -7,6 +7,8 @@
 - Each line is sent as `EventId.ShowDialogueText` with a `LinearDialogueData` cookie, and
   `DialoguePanel` (on HUDCanvas) displays it with a TextReveal typewriter, the icon and a ping effect.
 - It advances on a `ShowDuration` timer, or on a trigger press when `ShowDuration <= 0`.
+- The first line's `ShowDelay` is honoured even for single-line dialogues. Before the fix on
+  2026-11-16 it was skipped, which changed the timing of 36 Episode 1 dialogues.
 - `LockMovement` registers an empty touchpad observer, which swallows thumbstick input.
 - When done it sends `DialogueTextDismissed` (unless `OnComplete` is another linear dialogue, so the
   panel stays up) and then calls `OnComplete`.
@@ -20,6 +22,10 @@
 - On select: `ChoiceDialogueDismissed`, then `Options[i].OnSelected.Initiate()`.
 - Branch consequences are just more actions, typically `SetPlayerStatAction`, which is how Ep1 did
   "choices matter".
+
+### Node graph dialogue
+The graph nodes **ShowLinearDialogue** and **ShowBranchingDialogue** do the same as the two actions, through the same
+panels. See [node-graph-scripting.md](node-graph-scripting.md). `MultiDialoguePanel` takes a `ChoiceDialogueData` cookie.
 
 ### UI
 `Resources/HUDCanvas.prefab` = `HUDLogic` (trigger prompt, prompt text, debug panel) + `DialoguePanel` +

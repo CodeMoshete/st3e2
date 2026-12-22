@@ -80,6 +80,7 @@ scene objects. They resolve objects **by name** through the scene's `Interactive
 ## Action catalog
 
 Story / flow:
+- `ExecuteNodeGraphScriptAction(Script, Inputs, Exits)` runs a node graph script, and `StopNodeGraphScriptAction(Target, NextAction)` stops it. See [node-graph-scripting.md](node-graph-scripting.md)
 - `MultiAction(NextActions[])`, `WaitAction(Duration, NextAction)`
 - `ChangeSceneAction(NextSceneName, SceneActionsResourceName)`, which loads a scene and optionally
   instantiates a persistent actions prefab from Resources

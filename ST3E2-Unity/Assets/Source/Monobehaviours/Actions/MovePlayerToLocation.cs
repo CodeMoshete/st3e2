@@ -17,6 +17,12 @@ public class MovePlayerToLocation : CustomAction {
 	public override void Initiate()
 	{
 		isActive = true;
+
+        if (Player == null)
+        {
+            Player = GameObject.Find("OVRPlayerController");
+        }
+
 		Player.GetComponent<CharacterController>().enabled = false;
         if (InheritedVelocity != null)
         {

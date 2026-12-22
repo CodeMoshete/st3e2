@@ -96,4 +96,12 @@
             return WorldActionsManager.Instance;
         }
     }
+
+    public static StoryManager StoryManager
+    {
+        get
+        {
+            return StoryManager.Instance;
+        }
+    }
 }

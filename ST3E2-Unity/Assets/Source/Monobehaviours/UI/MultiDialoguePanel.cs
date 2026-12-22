@@ -49,7 +49,7 @@ public class MultiDialoguePanel : MonoBehaviour
         }
     }
 
-    private ShowBranchingDialogueAction actionData;
+    private ChoiceDialogueData actionData;
 
     public void Start()
     {
@@ -71,7 +71,7 @@ public class MultiDialoguePanel : MonoBehaviour
             Service.Controls.SetTriggerObserver(OnTriggerUpdate);
             Service.UpdateManager.AddObserver(OnUpdate);
 
-            actionData = (ShowBranchingDialogueAction)cookie;
+            actionData = (ChoiceDialogueData)cookie;
             Panel.SetActive(true);
 
             ProfileImage.sprite = actionData.ProfileImage;
@@ -194,19 +194,19 @@ public class MultiDialoguePanel : MonoBehaviour
             if (timeLeft <= 0f && !isOptionSelecting)
             {
                 Service.UpdateManager.RemoveObserver(OnUpdate);
-                actionData.OnTimeOut();
+                if (actionData.OnTimeOut != null) actionData.OnTimeOut();
             }
         }
     }
 
     private void SetOptionHighlighted(int optionIndex)
     {
-        int numOptions = actionData.Options.Count;
+        int numOptions = actionData.OptionTexts.Count;
 
         if (optionIndex >= 0 && optionIndex < numOptions)
         {
             currentOptionIndex = optionIndex;
-            ResponseText.text = actionData.Options[optionIndex].OptionText;
+            ResponseText.text = actionData.OptionTexts[optionIndex];
         }
         else if (optionIndex == -1)
         {
@@ -239,7 +239,7 @@ public class MultiDialoguePanel : MonoBehaviour
 
     private void SelectOption()
     {
-        actionData.OnOptionSelected(currentOptionIndex);
+        if (actionData.OnOptionSelected != null) actionData.OnOptionSelected(currentOptionIndex);
     }
 
     private void TransitionInComplete(object cookie)

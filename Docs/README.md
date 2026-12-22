@@ -11,6 +11,7 @@ behaves**, and call out where that differs from the design intent.
 | [navigation.md](navigation.md) | NavWorld/NavNetwork/NavNode, pathfinding, cross-deck travel, node arrival actions |
 | [characters-and-directives.md](characters-and-directives.md) | NPC entities and views, the time-of-day clock, directive scheduling |
 | [dialogue-and-conversations.md](dialogue-and-conversations.md) | The current dialogue actions and UI, plus the unfinished conversation system |
+| [node-graph-scripting.md](node-graph-scripting.md) | The visual node-graph scripting system (Graph Toolkit), `ExecuteNodeGraphScriptAction`, graph dialogue nodes |
 | [story-flow.md](story-flow.md) | How story progression works today, and the scene-decoupled story direction |
 | [scenes-and-content.md](scenes-and-content.md) | Scene inventory, deck ↔ scene mapping, characters, directive assets, node naming |
 | [unity-workflow.md](unity-workflow.md) | The Unity CLI, inspecting binary assets, Editor recipes, builds, desktop testing |

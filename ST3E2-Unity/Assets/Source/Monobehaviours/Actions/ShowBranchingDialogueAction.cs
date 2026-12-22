@@ -32,13 +32,30 @@ public class ShowBranchingDialogueAction : CustomAction
         }
         else
         {
-            Service.EventManager.SendEvent(EventId.ShowChoiceDialogue, this);
+            Service.EventManager.SendEvent(EventId.ShowChoiceDialogue, BuildChoiceData());
         }
     }
 
     private void OnShowReady(object cookie)
     {
-        Service.EventManager.SendEvent(EventId.ShowChoiceDialogue, this);
+        Service.EventManager.SendEvent(EventId.ShowChoiceDialogue, BuildChoiceData());
+    }
+
+    private ChoiceDialogueData BuildChoiceData()
+    {
+        ChoiceDialogueData data = new ChoiceDialogueData
+        {
+            Prompt = Prompt,
+            ProfileImage = ProfileImage,
+            TimeLimit = TimeLimit,
+            OnOptionSelected = OnOptionSelected,
+            OnTimeOut = OnTimeOut
+        };
+        for (int i = 0; i < Options.Count; i++)
+        {
+            data.OptionTexts.Add(Options[i].OptionText);
+        }
+        return data;
     }
 
     public void OnOptionSelected(int optionIndex)

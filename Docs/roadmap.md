@@ -14,6 +14,7 @@ bottom as they're made.
 | Time of day + directives | ✅ Built. Off by design until a story script re-enables them per NPC | characters-and-directives.md |
 | Multi-deck persistence | ✅ Working (NPCs simulate off-screen) | architecture.md |
 | Scripted dialogue (linear/branching) | ✅ Working (Ep1 level) | dialogue-and-conversations.md |
+| Node graph scripting | ✅ v1 built (dialogue nodes, bridge action, subgraphs) | node-graph-scripting.md |
 | Open-world NPC conversations | 🟡 Data skeleton only | dialogue-and-conversations.md |
 | Relationships / approval | ⛔ Not started (flat player stats only) | — |
 | Story flow decoupled from scenes | 🟡 Prototype (`Actions-EngIntro-1`), `WorldActionsManager` seed | story-flow.md |
@@ -109,3 +110,5 @@ starts on the related system.
 | 2026-11-15 | **Keep all legacy Ep1 systems** (piloting, combat, flocking, splines, Oculus Go paths) | Don't delete them |
 | 2026-11-15 | **Opening flow (MainMenu → IntroScene) is the developer's to set up** | Leave it alone |
 | 2026-11-15 | Dialogue tooling, relationship depth, save system + Ep1 carry-over: **shelved** | See "Shelved topics" |
+| 2026-11-15 | **Dialogue tooling: node graph scripting on Unity Graph Toolkit** | Second system alongside CustomActions, bridged by `ExecuteNodeGraphScriptAction` with dynamic scene inputs and exits. Dialogue nodes duplicate the existing linear/branching actions exactly. Design: [node-graph-scripting.md](node-graph-scripting.md) |
+| 2026-11-16 | **Fixed `ShowLinearDialogueAction` skipping the first line's `ShowDelay` in single-line dialogues** | Changes timing of 36 Ep1 dialogues (EndScene, QuartersScene, AirlockScene, shuttle scenes). The graph node has the same fix |

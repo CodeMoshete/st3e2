@@ -16,6 +16,10 @@ public class RecenterPlayerAction : CustomAction
 
     public override void Initiate()
     {
+        if (OVRPlayerController == null)
+        {
+            OVRPlayerController = GameObject.Find("OVRPlayerController").transform;
+        }
         OVRPlayerController.localEulerAngles = new Vector3(0f, Rotation, 0f);
         initialRotation = OVRPlayerController.localEulerAngles;
 
