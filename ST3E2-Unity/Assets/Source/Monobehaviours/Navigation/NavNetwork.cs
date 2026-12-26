@@ -130,6 +130,7 @@ public class NavNetwork : MonoBehaviour
             if (nextLink.DestinationNode == destination)
             {
                 basePathVariant.isAtDestination = true;
+                currentOptimalPath = basePathVariant;
             }
             else if (basePathVariant.isViable)
             {

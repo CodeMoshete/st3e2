@@ -367,6 +367,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ShowAction: {fileID: 8084233688989320571}
   NextAction: {fileID: 7496775655500015869}
+--- !u!1 &1385830499126554682
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7471211858569798931}
+  - component: {fileID: 3415175569557489440}
+  m_Layer: 0
+  m_Name: EnableEng1Nav
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7471211858569798931
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385830499126554682}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 581920271145384849}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3415175569557489440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385830499126554682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a910d4653c457349988c2d3d6479e1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideEnableView: 0
+  OverrideDisableView: 0
+  IsNavigationActive: 1
+  IsDirectivesActive: 1
+  IsConversationsActive: 1
+  NextAction: {fileID: 4138049454450790231}
 --- !u!1 &1404030194993087295
 GameObject:
   m_ObjectHideFlags: 0
@@ -889,6 +939,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1948450988538013185}
+  - {fileID: 6433155850911475977}
+  - {fileID: 5840705726032508951}
+  - {fileID: 6095494966604297511}
   m_Father: {fileID: 876654967084162055}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8785751211849436815
@@ -1097,7 +1150,7 @@ MonoBehaviour:
     ShowDelay: 0
     ShowDuration: 1.5
   OnStart: {fileID: 6248397876291737717}
-  OnComplete: {fileID: 5843723698085137122}
+  OnComplete: {fileID: 7377825197502496839}
 --- !u!1 &4144394659492163822
 GameObject:
   m_ObjectHideFlags: 0
@@ -1368,6 +1421,204 @@ MonoBehaviour:
   NextActions:
   - {fileID: 8785751211849436815}
   - {fileID: 483382371027729536}
+--- !u!1 &4598971066393055455
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 844206387440929686}
+  - component: {fileID: 4138049454450790231}
+  m_Layer: 0
+  m_Name: Engineer2Actions (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &844206387440929686
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4598971066393055455}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4651506781904958708}
+  m_Father: {fileID: 876654967084162055}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4138049454450790231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4598971066393055455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edca896a712b44c4abe13993d1b447c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  NpcName: MonitorEngineer2Entity(Clone)
+  OnNpcFound: {fileID: 1682928857517967981}
+  OnNpcNotFound: {fileID: 0}
+--- !u!1 &4603244868028620067
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 581920271145384849}
+  - component: {fileID: 7377825197502496839}
+  m_Layer: 0
+  m_Name: Engineer1Actions (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &581920271145384849
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4603244868028620067}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7471211858569798931}
+  m_Father: {fileID: 876654967084162055}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7377825197502496839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4603244868028620067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edca896a712b44c4abe13993d1b447c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  NpcName: MonitorEngineer1Entity(Clone)
+  OnNpcFound: {fileID: 3415175569557489440}
+  OnNpcNotFound: {fileID: 0}
+--- !u!1 &4739324763099578774
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4651506781904958708}
+  - component: {fileID: 1682928857517967981}
+  m_Layer: 0
+  m_Name: EnableEng2Nav
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4651506781904958708
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4739324763099578774}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 844206387440929686}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1682928857517967981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4739324763099578774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a910d4653c457349988c2d3d6479e1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideEnableView: 0
+  OverrideDisableView: 0
+  IsNavigationActive: 1
+  IsDirectivesActive: 1
+  IsConversationsActive: 1
+  NextAction: {fileID: 5843723698085137122}
+--- !u!1 &4787050607051329558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5840705726032508951}
+  - component: {fileID: 3404151568370237505}
+  m_Layer: 0
+  m_Name: NavigateCaptainCrewDeck (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5840705726032508951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4787050607051329558}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9206481224528302493}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3404151568370237505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4787050607051329558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc83885852081e54e90c3e5105869ff9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  NavNetworkName: MonitorDeck2
+  NavNodeNames:
+  - Node (28)
+  CancelIfOccupied: 0
+  ShowNavMarkerOnArrive: 1
+  NextAction: {fileID: 0}
+  OnArrivedAtDestination: {fileID: 0}
+  OnPlayerArrived: {fileID: 950817593982301063}
 --- !u!1 &4858201832671868847
 GameObject:
   m_ObjectHideFlags: 0
@@ -1430,7 +1681,7 @@ GameObject:
   - component: {fileID: 1948450988538013185}
   - component: {fileID: 2029769901867843233}
   m_Layer: 0
-  m_Name: NavigateCaptainUpLadder
+  m_Name: NavigateCaptainCrewDeck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1465,10 +1716,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NavNetworkName: MonitorDeck2
   NavNodeNames:
-  - Node (23)
+  - Node (8)
   CancelIfOccupied: 0
-  NextAction: {fileID: 8310820817160038099}
-  OnArrivedAtDestination: {fileID: 4251307039847105799}
+  ShowNavMarkerOnArrive: 0
+  NextAction: {fileID: 0}
+  OnArrivedAtDestination: {fileID: 0}
+  OnPlayerArrived: {fileID: 4584091706137979094}
 --- !u!1 &4860163372808029865
 GameObject:
   m_ObjectHideFlags: 0
@@ -1520,6 +1773,58 @@ MonoBehaviour:
   StartNavNodeName: MD3_eng_upper_central_comp
   StartRotation: 160
   NextAction: {fileID: 263997591632291516}
+--- !u!1 &5059701310581347250
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6095494966604297511}
+  - component: {fileID: 950817593982301063}
+  m_Layer: 0
+  m_Name: NavigateCaptainCrewDeck (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6095494966604297511
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059701310581347250}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9206481224528302493}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &950817593982301063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059701310581347250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc83885852081e54e90c3e5105869ff9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  NavNetworkName: MonitorDeck2
+  NavNodeNames:
+  - Node (27)
+  CancelIfOccupied: 0
+  ShowNavMarkerOnArrive: 1
+  NextAction: {fileID: 0}
+  OnArrivedAtDestination: {fileID: 0}
+  OnPlayerArrived: {fileID: 0}
 --- !u!1 &5197760701522506815
 GameObject:
   m_ObjectHideFlags: 0
@@ -1568,8 +1873,10 @@ MonoBehaviour:
   NavNodeNames:
   - MD3_eng_lower_comp_station (2)
   CancelIfOccupied: 0
+  ShowNavMarkerOnArrive: 0
   NextAction: {fileID: 0}
   OnArrivedAtDestination: {fileID: 0}
+  OnPlayerArrived: {fileID: 0}
 --- !u!1 &5402236342836773121
 GameObject:
   m_ObjectHideFlags: 0
@@ -1768,8 +2075,10 @@ MonoBehaviour:
   NavNodeNames:
   - Node (51)
   CancelIfOccupied: 0
+  ShowNavMarkerOnArrive: 0
   NextAction: {fileID: 8192123115858618393}
   OnArrivedAtDestination: {fileID: 0}
+  OnPlayerArrived: {fileID: 0}
 --- !u!1 &5841161452828565804
 GameObject:
   m_ObjectHideFlags: 0
@@ -2042,8 +2351,10 @@ MonoBehaviour:
   NavNodeNames:
   - MD3_eng_upper_central_comp (3)
   CancelIfOccupied: 0
+  ShowNavMarkerOnArrive: 0
   NextAction: {fileID: 0}
   OnArrivedAtDestination: {fileID: 0}
+  OnPlayerArrived: {fileID: 0}
 --- !u!1 &6668921839040719393
 GameObject:
   m_ObjectHideFlags: 0
@@ -2142,8 +2453,10 @@ MonoBehaviour:
   NavNodeNames:
   - Node (43)
   CancelIfOccupied: 0
+  ShowNavMarkerOnArrive: 0
   NextAction: {fileID: 7551974847614713657}
   OnArrivedAtDestination: {fileID: 1480878046107642766}
+  OnPlayerArrived: {fileID: 0}
 --- !u!1 &7101666509467649805
 GameObject:
   m_ObjectHideFlags: 0
@@ -2274,6 +2587,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3139144702745946040}
+  - component: {fileID: 1437503927330094137}
   m_Layer: 0
   m_Name: Actions-EngIntro-1
   m_TagString: Untagged
@@ -2304,6 +2618,18 @@ Transform:
   - {fileID: 876654967084162055}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1437503927330094137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7563840423585324148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cb2f59af0b09c340978ca94834831c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DontDestroyOnLoad
 --- !u!1 &7668410037089603671
 GameObject:
   m_ObjectHideFlags: 0
@@ -2450,8 +2776,10 @@ MonoBehaviour:
   NavNodeNames:
   - Node (44)
   CancelIfOccupied: 0
+  ShowNavMarkerOnArrive: 0
   NextAction: {fileID: 8310820817160038099}
   OnArrivedAtDestination: {fileID: 4251307039847105799}
+  OnPlayerArrived: {fileID: 0}
 --- !u!1 &8128367782517587751
 GameObject:
   m_ObjectHideFlags: 0
@@ -2534,6 +2862,8 @@ Transform:
   - {fileID: 798621500574388542}
   - {fileID: 6567802207691460974}
   - {fileID: 392411864558443562}
+  - {fileID: 581920271145384849}
+  - {fileID: 844206387440929686}
   - {fileID: 8952421783690238719}
   - {fileID: 9206481224528302493}
   m_Father: {fileID: 3139144702745946040}
@@ -2973,3 +3303,55 @@ MonoBehaviour:
     ShowDuration: 4
   OnStart: {fileID: 6248397876291737717}
   OnComplete: {fileID: 0}
+--- !u!1 &9122024409648890744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6433155850911475977}
+  - component: {fileID: 4584091706137979094}
+  m_Layer: 0
+  m_Name: NavigateCaptainCrewDeck (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6433155850911475977
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9122024409648890744}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9206481224528302493}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4584091706137979094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9122024409648890744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc83885852081e54e90c3e5105869ff9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  NavNetworkName: MonitorDeck2
+  NavNodeNames:
+  - Node (12)
+  CancelIfOccupied: 0
+  ShowNavMarkerOnArrive: 1
+  NextAction: {fileID: 0}
+  OnArrivedAtDestination: {fileID: 0}
+  OnPlayerArrived: {fileID: 3404151568370237505}

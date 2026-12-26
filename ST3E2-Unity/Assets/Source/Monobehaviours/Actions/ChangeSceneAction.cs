@@ -11,7 +11,7 @@ public class ChangeSceneAction : CustomAction
         Debug.Log("Changing Scene: " + NextSceneName);
         SceneManager.LoadScene(NextSceneName);
 
-        if (SceneActionsResourceName != null)
+        if (!string.IsNullOrEmpty(SceneActionsResourceName))
         {
             Service.SceneActions.LoadAndSetWorldActions(SceneActionsResourceName);
         }

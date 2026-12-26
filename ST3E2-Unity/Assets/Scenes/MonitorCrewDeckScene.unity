@@ -94,7 +94,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 1a2a2d7c41cb61d41a8a02230052d9a3,
+  m_LightingDataAsset: {fileID: 112000000, guid: ccbcefabedff84987978e8d7bf24729a,
     type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 04c2659efd3c6457aac09b821e75fe04,
     type: 2}
@@ -272,7 +272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Delay: 0
   Player: {fileID: 2124091027}
-  TargetPosition: {fileID: 8836381}
+  TargetPosition: {fileID: 2097328361}
   InitialVelocity: 0
   InheritedVelocity: {fileID: 0}
   disablePrevious: 0
@@ -2142,6 +2142,7 @@ MonoBehaviour:
   - {fileID: 1119325066}
   - {fileID: 1119325065}
   - {fileID: 1119325064}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &299628445 stripped
@@ -2521,6 +2522,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7686373420354807263, guid: 64359a50a3cc5e141aa49772e3ef73fa,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7686373421030541038, guid: 64359a50a3cc5e141aa49772e3ef73fa,
         type: 3}
       propertyPath: m_Name
@@ -2785,6 +2791,7 @@ MonoBehaviour:
   - {fileID: 761368427}
   - {fileID: 850768475}
   - {fileID: 1709789236}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &379812478
@@ -2921,6 +2928,7 @@ MonoBehaviour:
   - {fileID: 761368427}
   - {fileID: 850768475}
   - {fileID: 1709789236}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &382346316
@@ -6106,7 +6114,7 @@ MonoBehaviour:
   BackgroundCameraScale: 1
   MirrorCameras: []
   ConsoleLine: {fileID: 958495224}
-  Sensitivity: 10000
+  Sensitivity: 100000
   HeadCamera: {fileID: 0}
   OverrideTimeOfDay: 
   SetTimeOfDay: 0
@@ -6288,6 +6296,7 @@ MonoBehaviour:
   - {fileID: 1119325059}
   - {fileID: 1062919515}
   - {fileID: 1494716853}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &776165222
@@ -6900,6 +6909,7 @@ MonoBehaviour:
   - {fileID: 2042225408}
   - {fileID: 131705073}
   - {fileID: 1506932033}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1001 &854918106
@@ -7940,6 +7950,7 @@ MonoBehaviour:
   - {fileID: 788076782}
   - {fileID: 1526629550}
   - {fileID: 827832983}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &989651364
@@ -9183,6 +9194,7 @@ MonoBehaviour:
   - {fileID: 3823122}
   - {fileID: 870975103}
   - {fileID: 2130301545}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &1117207243 stripped
@@ -9684,6 +9696,11 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 7df09fb4457b1384cae49c99941787b8, type: 2}
+    - target: {fileID: -6699157030307326032, guid: 3cf401a3a2b234943b655735e5f95841,
+        type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: -6699157030307326032, guid: 3cf401a3a2b234943b655735e5f95841,
         type: 3}
       propertyPath: m_TagString
@@ -11663,7 +11680,7 @@ PrefabInstance:
         type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: c1a1d37c4608a324596e58e16974c72f, type: 2}
+      objectReference: {fileID: 2100000, guid: 7d2c7fd22a9453c4da7f723d39282512, type: 2}
     - target: {fileID: 9086856371640495675, guid: 3cf401a3a2b234943b655735e5f95841,
         type: 3}
       propertyPath: m_StaticEditorFlags
@@ -11946,6 +11963,7 @@ MonoBehaviour:
   Targets:
   - {fileID: 95848332}
   - {fileID: 1535356540}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &1139960183 stripped
@@ -12211,7 +12229,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Delay: 0
   Player: {fileID: 2124091027}
-  TargetPosition: {fileID: 2097328361}
+  TargetPosition: {fileID: 8836381}
   InitialVelocity: 0
   InheritedVelocity: {fileID: 0}
   disablePrevious: 0
@@ -12963,6 +12981,7 @@ MonoBehaviour:
   Targets:
   - {fileID: 716622215}
   - {fileID: 908675562}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &1279264587 stripped
@@ -13467,6 +13486,7 @@ MonoBehaviour:
   - {fileID: 3823122}
   - {fileID: 870975103}
   - {fileID: 2130301545}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &1320530138
@@ -14784,6 +14804,7 @@ MonoBehaviour:
   - {fileID: 1157717152}
   - {fileID: 557247421}
   - {fileID: 648900806}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &1451457160
@@ -15223,6 +15244,7 @@ MonoBehaviour:
   - {fileID: 538277647}
   - {fileID: 1579184286}
   - {fileID: 1666099028}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &1487891741
@@ -15280,6 +15302,7 @@ MonoBehaviour:
   - {fileID: 2042225408}
   - {fileID: 131705073}
   - {fileID: 1506932033}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &1494716853 stripped
@@ -15786,6 +15809,7 @@ MonoBehaviour:
   - {fileID: 2009783056}
   - {fileID: 1364589158}
   - {fileID: 1603903914}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &1562562171
@@ -17028,6 +17052,7 @@ MonoBehaviour:
   - {fileID: 1119325059}
   - {fileID: 1062919515}
   - {fileID: 1494716853}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &1697476559 stripped
@@ -17277,6 +17302,7 @@ MonoBehaviour:
   Targets:
   - {fileID: 95848332}
   - {fileID: 1535356540}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!4 &1706738474 stripped
@@ -17826,6 +17852,7 @@ MonoBehaviour:
   - {fileID: 1119325066}
   - {fileID: 1119325065}
   - {fileID: 1119325064}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &1815745882 stripped
@@ -18018,6 +18045,7 @@ MonoBehaviour:
   - {fileID: 538277647}
   - {fileID: 1579184286}
   - {fileID: 1666099028}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &1834077238
@@ -18335,6 +18363,7 @@ MonoBehaviour:
   - {fileID: 2009783056}
   - {fileID: 1364589158}
   - {fileID: 1603903914}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &1887400859 stripped
@@ -18429,6 +18458,7 @@ MonoBehaviour:
   - {fileID: 1942768872}
   - {fileID: 1156021165}
   - {fileID: 2124588348}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &1915975723 stripped
@@ -18741,6 +18771,7 @@ MonoBehaviour:
   - {fileID: 788076782}
   - {fileID: 1526629550}
   - {fileID: 827832983}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &1961060510
@@ -18798,6 +18829,7 @@ MonoBehaviour:
   - {fileID: 1157717152}
   - {fileID: 557247421}
   - {fileID: 648900806}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &1998882847
@@ -18955,6 +18987,7 @@ MonoBehaviour:
   - {fileID: 1942768872}
   - {fileID: 1156021165}
   - {fileID: 2124588348}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &2008900406
@@ -20559,6 +20592,7 @@ MonoBehaviour:
   Targets:
   - {fileID: 716622215}
   - {fileID: 908675562}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &2124091027

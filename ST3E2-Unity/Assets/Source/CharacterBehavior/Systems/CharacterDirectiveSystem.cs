@@ -137,6 +137,12 @@ public class CharacterDirectiveSystem : ICharacterSystem
         List<WeightedDirectiveSelection> weightedDirectives = 
             ResolveNestedDirectives(directiveData, directiveComp);
 
+        if (weightedDirectives.Count == 0)
+        {
+            Debug.LogWarning($"No directives found for {character.name}");
+            return;
+        }
+
         float maxRand = GetCurrentWeightRange(weightedDirectives);
         float randomSelection = Random.Range(0f, maxRand);
         WeightedDirectiveSelection selectedDirective = null;
@@ -221,6 +227,11 @@ public class CharacterDirectiveSystem : ICharacterSystem
         CharacterDirectiveComponent directiveComp, 
         List<WeightedDirectiveSelection> currentWeights = null)
     {
+        if (directiveData == null)
+        {
+            return new List<WeightedDirectiveSelection>();
+        }
+
         if (currentWeights == null)
         {
             currentWeights = new List<WeightedDirectiveSelection>();
@@ -229,7 +240,9 @@ public class CharacterDirectiveSystem : ICharacterSystem
         float worldTime = Service.TimeOfDay.CurrentDaySeconds;
 
         // Add base directives.
-        List<CharacterDirective> baseDirectives = directiveData.BaseDirectives;
+        List<CharacterDirective> baseDirectives = directiveData != null ? 
+            directiveData.BaseDirectives : new List<CharacterDirective>();
+
         for (int i = 0, count = baseDirectives.Count; i < count; ++i)
         {
             if (baseDirectives[i].StartTimeSeconds <= worldTime && baseDirectives[i].EndTimeSeconds > worldTime)
@@ -242,7 +255,9 @@ public class CharacterDirectiveSystem : ICharacterSystem
             }
         }
 
-        List<DirectiveContextArea> contextAreas = directiveData.DirectiveContextAreas;
+        List<DirectiveContextArea> contextAreas = directiveData != null ? 
+            directiveData.DirectiveContextAreas : new List<DirectiveContextArea>();
+
         for (int i = 0, count = contextAreas.Count; i < count; ++i)
         {
             if (contextAreas[i].StartTimeSeconds <= worldTime && contextAreas[i].EndTimeSeconds > worldTime)

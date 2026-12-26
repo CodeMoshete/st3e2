@@ -585,6 +585,7 @@ MonoBehaviour:
   Targets:
   - {fileID: 353933930}
   - {fileID: 1491960644}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &61740595
@@ -814,7 +815,7 @@ MonoBehaviour:
   BackgroundCameraScale: 1
   MirrorCameras: []
   ConsoleLine: {fileID: 1377365655}
-  Sensitivity: 10000
+  Sensitivity: 100000
   HeadCamera: {fileID: 0}
   OverrideTimeOfDay: 
   SetTimeOfDay: 0
@@ -3090,6 +3091,7 @@ MonoBehaviour:
   Targets:
   - {fileID: 609800722}
   - {fileID: 1968335582}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 0
 --- !u!1 &609800722
@@ -5435,6 +5437,7 @@ MonoBehaviour:
   Targets:
   - {fileID: 353933930}
   - {fileID: 1491960644}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!43 &1304607385
@@ -10668,6 +10671,7 @@ MonoBehaviour:
   Targets:
   - {fileID: 609800722}
   - {fileID: 1968335582}
+  DynamicTargets: []
   OnDone: {fileID: 0}
   SetActive: 1
 --- !u!1 &1939000402
