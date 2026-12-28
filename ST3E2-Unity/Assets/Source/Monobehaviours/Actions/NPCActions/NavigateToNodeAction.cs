@@ -83,7 +83,7 @@ public class NavigateToNodeAction : NpcBaseAction
         
         Vector3 npcPosition = TargetEntity.transform.position;
         float playerDist = Vector3.SqrMagnitude(npcPosition - player.position);
-        playerInRange = playerDist <= 1.3f;//sqrNavNodeRange;
+        playerInRange = playerDist <= 1.5f;//sqrNavNodeRange;
 
         if (npcArrived && playerInRange)
         {
